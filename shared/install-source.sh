@@ -231,7 +231,11 @@ get_download_uri_amd64() {
 				echo "https://github.com/ethereum-optimism/optimism/archive/refs/tags/v${_version}.tar.gz"
 			fi ;;
 		opencode)
-			echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-linux-x64.tar.gz" ;;
+			if is_version_at_least "${_version}" "2"; then
+				echo "https://opencode.ai/files/bin/${_version}/opencode-linux-x64.tar.gz"
+			else
+				echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-linux-x64.tar.gz"
+			fi ;;
 		opencode-desktop)
 			echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-desktop-linux-x86_64.AppImage" ;;
 		pgweb)
@@ -389,7 +393,11 @@ get_download_uri_arm64() {
 				echo "https://github.com/ethereum-optimism/optimism/archive/refs/tags/v${_version}.tar.gz"
 			fi ;;
 		opencode)
-			echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-linux-arm64.tar.gz" ;;
+			if is_version_at_least "${_version}" "2"; then
+				echo "https://opencode.ai/files/bin/${_version}/opencode-linux-arm64.tar.gz"
+			else
+				echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-linux-arm64.tar.gz"
+			fi ;;
 		opencode-desktop)
 			echo "https://github.com/anomalyco/opencode/releases/download/v${_version}/opencode-desktop-linux-arm64.AppImage" ;;
 		pgweb)

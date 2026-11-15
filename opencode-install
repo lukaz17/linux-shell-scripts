@@ -15,7 +15,9 @@
 #  Example:
 #    opencode-install
 #    opencode-install 1.17.17
+#    opencode-install 2.7.2
 #    opencode-install v1.17.17
+#    opencode-install v2.7.2
 #
 #  MIT License.
 #  Copyright (C) 2025 Nguyen Nhat Tung.
@@ -33,10 +35,23 @@ CTXDIR="$(cd "$(dirname "${0}")" && pwd)"
 . "${CTXDIR}/shared/install-common.sh"
 . "${CTXDIR}/shared/install-source.sh"
 
+# ------------------------------------------------------------------------------
+# Get latest OpenCode version
+# ------------------------------------------------------------------------------
+get_install_version_from_opencode() {
+	_fallback_version="${1}"
+	if [ -z "${_fallback_version}" ]; then
+		INSTALL_VERSION="$(curl -fsSL "https://opencode.ai/update/api/latest/cli/opencode" | jq -r .version)"
+	else
+		INSTALL_VERSION="${_fallback_version}"
+	fi
+	normalize_install_version
+	echo "> Latest Version:  ${INSTALL_VERSION}"
+}
+
 # Prepare environment
-GITHUB_OWNER="$(get_source_owner "${PROGRAM_ID}")"
-GITHUB_REPO="$(get_source_repo "${PROGRAM_ID}")"
-get_install_version_from_github "${GITHUB_OWNER}" "${GITHUB_REPO}" "${1}"
+get_install_argument "$@"
+get_install_version_from_opencode "${INSTALL_ARG_VERSION}"
 init_install_env "${PROGRAM_ID}" "${INSTALL_VERSION}"
 
 # Download and install binaries
@@ -48,7 +63,7 @@ if [ ! -d "${INSTALL_TARGET}" ]; then
 	create_dir "${TEMP_TARGET}"
 	extract_archive "${BIN_ARCH_TMP_FILE}" "tar" "${TEMP_TARGET}"
 	remove_item "${BIN_ARCH_TMP_FILE}"
-	move_item "${TEMP_TARGET}" "${INSTALL_TARGET}"
+	move_item_overwrite "${TEMP_TARGET}" "${INSTALL_TARGET}"
 	remove_item "${TEMP_TARGET}"
 fi
 
