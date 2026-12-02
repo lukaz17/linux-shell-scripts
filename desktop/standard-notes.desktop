@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=Standard Notes
+GenericName=Notes
+Comment=End-to-end encrypted notes app
+TryExec=standard-notes
+Exec=standard-notes %U
+Icon=standard-notes
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=standard notes
+MimeType=x-scheme-handler/standardnotes;
+Categories=Office;
+Keywords=standardnotes;notes;encrypted;markdown;
