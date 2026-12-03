@@ -29,6 +29,7 @@ get_source_owner() {
 		doublecmd) echo "doublecmd" ;;
 		erigon) echo "erigontech" ;;
 		etcd) echo "etcd-io" ;;
+		ffmpeg) echo "jellyfin" ;;
 		firefox) echo "" ;;
 		foundry) echo "foundry-rs" ;;
 		geth) echo "ethereum" ;;
@@ -102,6 +103,7 @@ get_source_repo() {
 		doublecmd) echo "doublecmd" ;;
 		erigon) echo "erigon" ;;
 		etcd) echo "etcd" ;;
+		ffmpeg) echo "jellyfin-ffmpeg" ;;
 		firefox) echo "" ;;
 		foundry) echo "foundry" ;;
 		geth) echo "go-ethereum" ;;
@@ -194,6 +196,8 @@ get_download_uri_amd64() {
 			echo "https://github.com/erigontech/erigon/releases/download/v${_version}/erigon_v${_version}_linux_amd64v2.tar.gz" ;;
 		etcd)
 			echo "https://github.com/etcd-io/etcd/releases/download/v${_version}/etcd-v${_version}-linux-amd64.tar.gz" ;;
+		ffmpeg)
+			echo "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v${_version}/jellyfin-ffmpeg_${_version}_portable_linux64-gpl.tar.xz" ;;
 		firefox)
 			echo "https://ftp.mozilla.org/pub/firefox/releases/${_version}/linux-x86_64/en-US/firefox-${_version}.tar.xz" ;;
 		foundry)
@@ -356,6 +360,8 @@ get_download_uri_arm64() {
 			echo "https://github.com/erigontech/erigon/releases/download/v${_version}/erigon_v${_version}_linux_arm64.tar.gz" ;;
 		etcd)
 			echo "https://github.com/etcd-io/etcd/releases/download/v${_version}/etcd-v${_version}-linux-arm64.tar.gz" ;;
+		ffmpeg)
+			echo "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v${_version}/jellyfin-ffmpeg_${_version}_portable_linuxarm64-gpl.tar.xz" ;;
 		firefox)
 			echo "https://ftp.mozilla.org/pub/firefox/releases/${_version}/linux-aarch64/en-US/firefox-${_version}.tar.xz" ;;
 		foundry)
