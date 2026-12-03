@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Hybrid
+GenericName=Video Converter
+Comment=Video Encoding Tool
+TryExec=hybrid
+Exec=hybrid
+Icon=hybrid
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=Hybrid
+Categories=AudioVideo;Video;
+Keywords=video;audio;encoder;converter;transcoder;

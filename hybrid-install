@@ -1,0 +1,94 @@
+#!/bin/sh
+
+################################################################################
+#
+#  hybrid-install
+#
+#  Install/Update Hybrid for current user. This also works as a version manager.
+#  If version is not specified, the latest version will be installed.
+#
+#  Homepage: https://www.selur.de/
+#
+#  Prerequisites:
+#  - fuse3
+#  - glibc
+#
+#  Usage:
+#    hybrid-install [<version>]
+#
+#  Example:
+#    hybrid-install
+#    hybrid-install 2026.12.02.1
+#    hybrid-install v2026.12.02.1
+#
+#  MIT License.
+#  Copyright (C) 2025 Nguyen Nhat Tung.
+#
+################################################################################
+
+set -e
+
+# Application info
+PROGRAM_ID="hybrid"
+PROGRAM_EXEC="hybrid.AppImage"
+PROGRAM_EXEC_LEGACY="Hybrid"
+
+# Shared library
+CTXDIR="$(cd "$(dirname "${0}")" && pwd)"
+. "${CTXDIR}/shared/install-common.sh"
+. "${CTXDIR}/shared/install-source.sh"
+
+# ------------------------------------------------------------------------------
+# Get latest Hybrid version from the selur.de download page.
+# ------------------------------------------------------------------------------
+get_install_version_from_selur() {
+	_fallback_version="${1}"
+	if [ -z "${_fallback_version}" ]; then
+		_download_page="$(curl -fsSL "https://www.selur.de/downloads")"
+		INSTALL_VERSION="$(printf '%s\n' "${_download_page}" | sed -n 's|.*/files/hybrid_downloads/Hybrid-\([0-9][0-9.]*\)-x86_64\.AppImage".*|\1|p' | head -n 1)"
+		if [ -z "${INSTALL_VERSION}" ]; then
+			echo "Error: Cannot find the latest Hybrid version on https://www.selur.de/downloads" >&2
+			return 1
+		fi
+	else
+		INSTALL_VERSION="${_fallback_version}"
+	fi
+	normalize_install_version
+	echo "> Latest Version:  ${INSTALL_VERSION}"
+}
+
+# Prepare environment
+get_install_argument "$@"
+get_install_version_from_selur "${INSTALL_ARG_VERSION}"
+init_install_env_desktop "${PROGRAM_ID}" "${INSTALL_VERSION}"
+
+# Download and install binaries
+if [ ! -d "${INSTALL_TARGET}" ]; then
+	BIN_URI_AMD64="$(get_download_uri_amd64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+	BIN_URI_ARM64="$(get_download_uri_arm64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+	BIN_TMP_FILE="${TEMP_TARGET}.AppImage"
+	download_uri_per_arch "${BIN_URI_AMD64}" "${BIN_URI_ARM64}" "${BIN_TMP_FILE}"
+	# selur.de publishes a SHA256 file beside each AppImage; only AMD64 gets here
+	BIN_SHA256_EXPECTED="$(curl -fsSL "${BIN_URI_AMD64}.sha256.txt")"
+	BIN_SHA256_ACTUAL="$(sha256sum "${BIN_TMP_FILE}")"
+	echo "> Verify SHA256: ${BIN_SHA256_ACTUAL%% *}"
+	if [ "${BIN_SHA256_ACTUAL%% *}" != "${BIN_SHA256_EXPECTED%% *}" ]; then
+		echo "Error: Checksum mismatch for ${BIN_URI_AMD64}" >&2
+		remove_item "${BIN_TMP_FILE}"
+		exit 1
+	fi
+	create_dir "${TEMP_TARGET}"
+	make_executable "${BIN_TMP_FILE}"
+	move_item "${BIN_TMP_FILE}" "${TEMP_TARGET}/${PROGRAM_EXEC}"
+	move_item "${TEMP_TARGET}" "${INSTALL_TARGET}"
+	remove_item "${TEMP_TARGET}"
+fi
+
+# Finalize install
+if [ ! -f "${INSTALL_TARGET}/${PROGRAM_EXEC}" ]; then
+	PROGRAM_EXEC="${PROGRAM_EXEC_LEGACY}"
+fi
+symlink_item_overwrite "${INSTALL_TARGET}" "${ACTIVE_TARGET}"
+symlink_item_overwrite "${ACTIVE_TARGET}/${PROGRAM_EXEC}" "${SYSTEM_BIN_ROOT}/${PROGRAM_ID}"
+install_desktop "${PROGRAM_ID}" "${CTXDIR}" "${DESKTOP_ROOT}" "${ICON_ROOT}"
+finalize_install

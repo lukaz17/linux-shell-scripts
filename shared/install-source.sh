@@ -212,6 +212,8 @@ get_download_uri_amd64() {
 			echo "https://github.com/grafana/loki/releases/download/v${_version}/loki-linux-amd64.zip" ;;
 		hugo)
 			echo "https://github.com/gohugoio/hugo/releases/download/v${_version}/hugo_extended_withdeploy_${_version}_linux-amd64.tar.gz" ;;
+		hybrid)
+			echo "https://www.selur.de/files/hybrid_downloads/Hybrid-${_version}-x86_64.AppImage" ;;
 		jellyfin)
 			echo "https://repo.jellyfin.org/files/server/linux/stable/v${_version}/amd64/jellyfin_${_version}-amd64.tar.xz" ;;
 		just)
@@ -368,6 +370,8 @@ get_download_uri_arm64() {
 			echo "https://github.com/golangci/golangci-lint/releases/download/v${_version}/golangci-lint-${_version}-linux-arm64.tar.gz" ;;
 		hugo)
 			echo "https://github.com/gohugoio/hugo/releases/download/v${_version}/hugo_extended_withdeploy_${_version}_linux-arm64.tar.gz" ;;
+		hybrid)
+			echo "" ;;
 		grafana-alloy)
 			echo "https://github.com/grafana/alloy/releases/download/v${_version}/alloy-linux-arm64.zip" ;;
 		grafana-loki)
