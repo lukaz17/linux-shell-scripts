@@ -85,9 +85,7 @@ export CARGO_HOME="\${CLIINST_USR_PROFILE:-\$HOME/.local}/.cargo"
 export PATH="${ACTIVE_TARGET}:\$CARGO_HOME/bin:\$PATH"
 EOF
 run_rustup_as_user completions bash > "${INSTALL_ROOT}/bash.sh"
-# rustup update exits with an error when self-update finds no rustup in CARGO_HOME/bin
 run_rustup_as_user set auto-self-update disable
-run_rustup_as_user set profile minimal
 append_text_idempotent "\n# rustup" "${USER_PROFILE_RC}"
 append_text_idempotent ". \"${INSTALL_ROOT}/env.sh\"" "${USER_PROFILE_RC}"
 append_text_idempotent "\n# rustup" "${USER_BASH_RC}"
