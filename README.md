@@ -67,6 +67,8 @@ Some installers also add shell setup to the login file, or to `~/.bashrc` for `n
 
 A root shell opened with `sudo -i` is not a root login: `go-install` typed there sends shell setup to your account, like `sudo -i go-install`.
 
+`solana-install` never install systemwide: run as root, they install for the account that gets shell setup. Both install into `~/.local/share/solana` and share one active version, which the last run sets.
+
 ### Using sudo without -i
 
 Where sudoers sets `secure_path`, as Debian and Ubuntu do, `sudo go-install` fails with `command not found`, because `sudo` searches that list instead of your `PATH`. `sudo -u root go-install` is the same command. There are two ways around this:
