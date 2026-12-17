@@ -299,7 +299,11 @@ get_download_uri_amd64() {
 		tabby)
 			echo "https://github.com/Eugeny/tabby/releases/download/v${_version}/tabby-${_version}-linux-x64.tar.gz" ;;
 		telegram)
-			echo "https://github.com/telegramdesktop/tdesktop/releases/download/v${_version}/tsetup.${_version}.tar.xz" ;;
+			if is_version_at_least "${_version}" "7.2.6"; then
+				echo "https://github.com/telegramdesktop/tdesktop/releases/download/v${_version}/td-setup-linux-x64-${_version}.tar.xz"
+			else
+				echo "https://github.com/telegramdesktop/tdesktop/releases/download/v${_version}/tsetup.${_version}.tar.xz"
+			fi ;;
 		thunderbird)
 			echo "https://ftp.mozilla.org/pub/thunderbird/releases/${_version}/linux-x86_64/en-US/thunderbird-${_version}.tar.xz" ;;
 		tufw)
@@ -469,7 +473,7 @@ get_download_uri_arm64() {
 		tabby)
 			echo "https://github.com/Eugeny/tabby/releases/download/v${_version}/tabby-${_version}-linux-arm64.tar.gz" ;;
 		telegram)
-			echo "https://github.com/telegramdesktop/tdesktop/releases/download/v${_version}/tsetup.${_version}.tar.xz" ;;
+			echo "" ;;
 		thunderbird)
 			echo "" ;;
 		tufw)
