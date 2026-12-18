@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=SSH Pilot
+GenericName=SSH Connection Manager
+Comment=SSH connection manager with integrated terminal, tunneling, and SFTP
+TryExec=sshpilot
+Exec=sshpilot
+Icon=sshpilot
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.mfat.sshpilot
+Categories=GNOME;GTK;Network;RemoteAccess;
+Keywords=ssh;sftp;terminal;

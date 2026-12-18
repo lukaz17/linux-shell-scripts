@@ -61,6 +61,7 @@ get_source_owner() {
 		snitch) echo "karol-broda" ;;
 		solana) echo "solana-labs" ;;
 		sqlc) echo "sqlc-dev" ;;
+		sshpilot) echo "mfat" ;;
 		standard-notes) echo "standardnotes" ;;
 		stashapp) echo "stashapp" ;;
 		stashbox) echo "stashapp" ;;
@@ -136,6 +137,7 @@ get_source_repo() {
 		snitch) echo "snitch" ;;
 		solana) echo "solana" ;;
 		sqlc) echo "sqlc" ;;
+		sshpilot) echo "sshpilot" ;;
 		standard-notes) echo "app" ;;
 		stashapp) echo "stash" ;;
 		stashbox) echo "stash-box" ;;
@@ -280,6 +282,8 @@ get_download_uri_amd64() {
 			echo "https://github.com/solana-labs/solana/releases/download/v${_version}/solana-release-x86_64-unknown-linux-gnu.tar.bz2" ;;
 		sqlc)
 			echo "https://github.com/sqlc-dev/sqlc/releases/download/v${_version}/sqlc_${_version}_linux_amd64.tar.gz" ;;
+		sshpilot)
+			echo "https://github.com/mfat/sshpilot/releases/download/v${_version}/sshpilot-${_version}-linux-x86_64.AppImage" ;;
 		standard-notes)
 			echo "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%40${_version}/standard-notes-${_version}-linux-x86_64.AppImage" ;;
 		stashapp)
@@ -454,6 +458,8 @@ get_download_uri_arm64() {
 			echo "" ;;
 		sqlc)
 			echo "https://github.com/sqlc-dev/sqlc/releases/download/v${_version}/sqlc_${_version}_linux_arm64.tar.gz" ;;
+		sshpilot)
+			echo "" ;;
 		standard-notes)
 			echo "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%40${_version}/standard-notes-${_version}-linux-arm64.AppImage" ;;
 		stashapp)
