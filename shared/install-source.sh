@@ -173,6 +173,8 @@ get_download_uri_amd64() {
 			_v_nodot=$(echo "${_version}" | sed 's/\.//g')
 			echo "https://github.com/ip7z/7zip/releases/download/${_version}/7z${_v_nodot}-linux-x64.tar.xz" ;;
 		agave)
+			echo "https://github.com/anza-xyz/agave/releases/download/v${_version}/solana-release-x86_64-unknown-linux-gnu.tar.bz2" ;;
+		agave-src)
 			echo "https://github.com/anza-xyz/agave/archive/refs/tags/v${_version}.tar.gz" ;;
 		base-node)
 			echo "https://github.com/base/base/releases/download/v${_version}/base-consensus-v${_version}-x86_64-unknown-linux-gnu.tar.gz" ;;
@@ -345,6 +347,8 @@ get_download_uri_arm64() {
 			_v_nodot=$(echo "${_version}" | sed 's/\.//g')
 			echo "https://github.com/ip7z/7zip/releases/download/${_version}/7z${_v_nodot}-linux-arm64.tar.xz" ;;
 		agave)
+			echo "" ;;
+		agave-src)
 			echo "https://github.com/anza-xyz/agave/archive/refs/tags/v${_version}.tar.gz" ;;
 		base-node)
 			echo "https://github.com/base/base/releases/download/v${_version}/base-consensus-v${_version}-aarch64-unknown-linux-gnu.tar.gz" ;;

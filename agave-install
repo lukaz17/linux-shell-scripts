@@ -6,21 +6,24 @@
 #
 #  Install/Update Agave for current user, also when run with sudo. This also works as a version manager.
 #  If version is not specified, the latest version will be installed.
+#  Release binaries are installed by default; add the -src suffix to build from source instead.
 #
 #  Homepage: https://www.anza.xyz/
 #
-#  Prerequisites:
+#  Prerequisites (-src only):
 #  - Rust
 #  - clang protobuf-compiler
 #  - libclang-dev libprotobuf-dev libssl-dev libudev-dev zlib1g-dev
 #
 #  Usage:
-#    agave-install [<version>]
+#    agave-install [<version>][-src]
 #
 #  Example:
 #    agave-install
 #    agave-install 3.0.12
 #    agave-install v3.0.12
+#    agave-install 3.0.12-src
+#    agave-install -src
 #
 #  MIT License.
 #  Copyright (C) 2025 Nguyen Nhat Tung.
@@ -39,28 +42,52 @@ CTXDIR="$(cd "$(dirname "${0}")" && pwd)"
 . "${CTXDIR}/shared/install-source.sh"
 
 # Prepare environment
+INSTALL_ARG_VERSION="${1}"
+INSTALL_ARG_IS_SOURCE=0
+case "${INSTALL_ARG_VERSION}" in
+	*-src)
+		INSTALL_ARG_VERSION="${INSTALL_ARG_VERSION%-src}"
+		INSTALL_ARG_IS_SOURCE=1
+		;;
+esac
 GITHUB_OWNER="$(get_source_owner "${PROGRAM_ID}")"
 GITHUB_REPO="$(get_source_repo "${PROGRAM_ID}")"
-get_install_version_from_github "${GITHUB_OWNER}" "${GITHUB_REPO}" "${1}"
+get_install_version_from_github "${GITHUB_OWNER}" "${GITHUB_REPO}" "${INSTALL_ARG_VERSION}"
 init_install_env_user "solana" "${INSTALL_VERSION}"
 INSTALL_TARGET="${INSTALL_ROOT}/install/releases/${INSTALL_VERSION}"
+if [ "${INSTALL_ARG_IS_SOURCE}" -eq 1 ]; then
+	INSTALL_TARGET="${INSTALL_TARGET}-src"
+fi
 ACTIVE_TARGET="${INSTALL_ROOT}/install/active_release"
 create_user_dir "${INSTALL_ROOT}/install/releases"
 
 # Download and install binaries
 if [ ! -d "${INSTALL_TARGET}" ]; then
-	SRC_ARCH_URI_AMD64="$(get_download_uri_amd64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
-	SRC_ARCH_URI_ARM64="$(get_download_uri_arm64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
-	SRC_ARCH_TMP_FILE="${TEMP_TARGET}.tar.gz"
-	download_uri_per_arch "${SRC_ARCH_URI_AMD64}" "${SRC_ARCH_URI_ARM64}" "${SRC_ARCH_TMP_FILE}"
-	create_dir "${TEMP_TARGET}"
-	extract_archive "${SRC_ARCH_TMP_FILE}" "tar" "${TEMP_TARGET}"
-	remove_item "${SRC_ARCH_TMP_FILE}"
-	move_item "${TEMP_TARGET}/${GITHUB_REPO}-${INSTALL_VERSION}" "${TEMP_TARGET}/solana-release"
-	cd "${TEMP_TARGET}/solana-release"
-	./scripts/cargo-install-all.sh .
-	move_item "${TEMP_TARGET}" "${INSTALL_TARGET}"
-	remove_item "${TEMP_TARGET}"
+	if [ "${INSTALL_ARG_IS_SOURCE}" -eq 1 ]; then
+		SRC_ARCH_URI_AMD64="$(get_download_uri_amd64 "${PROGRAM_ID}-src" "${INSTALL_VERSION}")"
+		SRC_ARCH_URI_ARM64="$(get_download_uri_arm64 "${PROGRAM_ID}-src" "${INSTALL_VERSION}")"
+		SRC_ARCH_TMP_FILE="${TEMP_TARGET}.tar.gz"
+		download_uri_per_arch "${SRC_ARCH_URI_AMD64}" "${SRC_ARCH_URI_ARM64}" "${SRC_ARCH_TMP_FILE}"
+		create_dir "${TEMP_TARGET}"
+		extract_archive "${SRC_ARCH_TMP_FILE}" "tar" "${TEMP_TARGET}"
+		remove_item "${SRC_ARCH_TMP_FILE}"
+		move_item "${TEMP_TARGET}/${GITHUB_REPO}-${INSTALL_VERSION}" "${TEMP_TARGET}/solana-release"
+		cd "${TEMP_TARGET}/solana-release"
+		./scripts/cargo-install-all.sh .
+		move_item "${TEMP_TARGET}" "${INSTALL_TARGET}"
+		remove_item "${TEMP_TARGET}"
+	else
+		BIN_ARCH_URI_AMD64="$(get_download_uri_amd64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+		BIN_ARCH_URI_ARM64="$(get_download_uri_arm64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+		BIN_ARCH_TMP_FILE="${TEMP_TARGET}.tar.bz2"
+		download_uri_per_arch "${BIN_ARCH_URI_AMD64}" "${BIN_ARCH_URI_ARM64}" "${BIN_ARCH_TMP_FILE}"
+		create_dir "${TEMP_TARGET}"
+		extract_archive "${BIN_ARCH_TMP_FILE}" "tar" "${TEMP_TARGET}"
+		remove_item "${BIN_ARCH_TMP_FILE}"
+		create_user_dir "${INSTALL_TARGET}"
+		move_item "${TEMP_TARGET}/solana-release" "${INSTALL_TARGET}/solana-release"
+		remove_item "${TEMP_TARGET}"
+	fi
 fi
 
 # Finalize install
