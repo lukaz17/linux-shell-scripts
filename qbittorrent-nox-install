@@ -1,0 +1,73 @@
+#!/bin/sh
+
+################################################################################
+#
+#  qbittorrent-nox-install
+#
+#  Install/Update qBittorrent-nox (static build) for current user. This also works as a version manager.
+#  If version is not specified, the latest version will be installed.
+#  Each build pairs a qBittorrent version with a libtorrent version; add _v<libtorrent> to pick the pair.
+#
+#  Homepage: https://github.com/userdocs/qbittorrent-nox-static
+#
+#  Usage:
+#    qbittorrent-nox-install [<version>[_v<libtorrent>]]
+#
+#  Example:
+#    qbittorrent-nox-install
+#    qbittorrent-nox-install 5.1.4
+#    qbittorrent-nox-install v5.1.4
+#    qbittorrent-nox-install 5.1.4_v1.2.20
+#
+#  MIT License.
+#  Copyright (C) 2025 Nguyen Nhat Tung.
+#
+################################################################################
+
+set -e
+
+# Application info
+PROGRAM_ID="qbittorrent-nox"
+PROGRAM_EXEC="qbittorrent-nox"
+
+# Shared library
+CTXDIR="$(cd "$(dirname "${0}")" && pwd)"
+. "${CTXDIR}/shared/install-common.sh"
+. "${CTXDIR}/shared/install-source.sh"
+
+# Prepare environment
+get_install_argument "$@"
+GITHUB_OWNER="$(get_source_owner "${PROGRAM_ID}")"
+GITHUB_REPO="$(get_source_repo "${PROGRAM_ID}")"
+case "${INSTALL_ARG_VERSION}" in
+	'' | *_v*)
+		get_install_version_from_github "${GITHUB_OWNER}" "${GITHUB_REPO}" "${INSTALL_ARG_VERSION}" "release-"
+		;;
+	*)
+		# Newest libtorrent pair is listed first
+		get_install_version_from_github "${GITHUB_OWNER}" "${GITHUB_REPO}" "" "release-" "release-${INSTALL_ARG_VERSION#v}_v"
+		if [ "${INSTALL_VERSION}" = "null" ]; then
+			echo "Error: Version ${INSTALL_ARG_VERSION} not found, add _v<libtorrent> if it is an old release" >&2
+			exit 1
+		fi
+		;;
+esac
+init_install_env "${PROGRAM_ID}" "${INSTALL_VERSION}"
+
+# Download and install binaries
+if [ ! -d "${INSTALL_TARGET}" ]; then
+	BIN_URI_AMD64="$(get_download_uri_amd64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+	BIN_URI_ARM64="$(get_download_uri_arm64 "${PROGRAM_ID}" "${INSTALL_VERSION}")"
+	BIN_TMP_FILE="${TEMP_TARGET}.bin"
+	download_uri_per_arch "${BIN_URI_AMD64}" "${BIN_URI_ARM64}" "${BIN_TMP_FILE}"
+	create_dir "${TEMP_TARGET}"
+	make_executable "${BIN_TMP_FILE}"
+	move_item "${BIN_TMP_FILE}" "${TEMP_TARGET}/${PROGRAM_EXEC}"
+	move_item "${TEMP_TARGET}" "${INSTALL_TARGET}"
+	remove_item "${TEMP_TARGET}"
+fi
+
+# Finalize install
+symlink_item_overwrite "${INSTALL_TARGET}" "${ACTIVE_TARGET}"
+symlink_item_overwrite "${ACTIVE_TARGET}/${PROGRAM_EXEC}" "${SYSTEM_BIN_ROOT}/${PROGRAM_ID}"
+finalize_install

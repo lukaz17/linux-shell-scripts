@@ -54,6 +54,7 @@ get_source_owner() {
 		prometheus) echo "prometheus" ;;
 		prysm) echo "OffchainLabs" ;;
 		qbittorrent) echo "qbittorrent" ;;
+		qbittorrent-nox) echo "userdocs" ;;
 		qdrant) echo "qdrant" ;;
 		reth) echo "paradigmxyz" ;;
 		rustup) echo "rust-lang" ;;
@@ -130,6 +131,7 @@ get_source_repo() {
 		prometheus) echo "prometheus" ;;
 		prysm) echo "prysm" ;;
 		qbittorrent) echo "qBittorrent" ;;
+		qbittorrent-nox) echo "qbittorrent-nox-static" ;;
 		qdrant) echo "qdrant" ;;
 		reth) echo "reth" ;;
 		rustup) echo "rustup" ;;
@@ -270,6 +272,8 @@ get_download_uri_amd64() {
 			echo "https://github.com/OffchainLabs/prysm/releases/download/v${_version}/prysmctl-v${_version}-linux-amd64" ;;
 		qbittorrent)
 			echo "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-appimage/qbittorrent-${_version}/qbittorrent-${_version}_x86_64.AppImage/download" ;;
+		qbittorrent-nox)
+			echo "https://github.com/userdocs/qbittorrent-nox-static/releases/download/release-${_version}/x86_64-qbittorrent-nox" ;;
 		qdrant)
 			echo "https://github.com/qdrant/qdrant/releases/download/v${_version}/qdrant-x86_64-unknown-linux-musl.tar.gz" ;;
 		reth)
@@ -448,6 +452,8 @@ get_download_uri_arm64() {
 			echo "https://github.com/OffchainLabs/prysm/releases/download/v${_version}/prysmctl-v${_version}-linux-arm64" ;;
 		qbittorrent)
 			echo "" ;;
+		qbittorrent-nox)
+			echo "https://github.com/userdocs/qbittorrent-nox-static/releases/download/release-${_version}/aarch64-qbittorrent-nox" ;;
 		qdrant)
 			echo "https://github.com/qdrant/qdrant/releases/download/v${_version}/qdrant-aarch64-unknown-linux-musl.tar.gz" ;;
 		reth)
