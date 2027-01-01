@@ -61,5 +61,5 @@ export UV_PYTHON_INSTALL_DIR="\${CLIINST_USR_PROFILE:-\$HOME/.local}/.${PROGRAM_
 export UV_TOOL_DIR="\${CLIINST_USR_PROFILE:-\$HOME/.local}/.${PROGRAM_ID}/tool"
 EOF
 append_text_idempotent "\n# uv" "${USER_PROFILE_RC}"
-append_text_idempotent ". \"${INSTALL_ROOT}/env.sh\"" "${USER_PROFILE_RC}"
+append_text_idempotent "if [ -f \"${INSTALL_ROOT}/env.sh\" ]; then . \"${INSTALL_ROOT}/env.sh\"; fi" "${USER_PROFILE_RC}"
 finalize_install
