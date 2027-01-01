@@ -98,5 +98,5 @@ export npm_config_prefix="\${CLIINST_USR_PROFILE:-\$HOME/.local}/.${PROGRAM_ID}"
 export PATH="${DEFAULT_TARGET}/bin:\$npm_config_prefix/bin:\$PATH"
 EOF
 append_text_idempotent "\n# nodejs" "${USER_PROFILE_RC}"
-append_text_idempotent ". \"${INSTALL_ROOT}/env.sh\"" "${USER_PROFILE_RC}"
+append_text_idempotent "if [ -f \"${INSTALL_ROOT}/env.sh\" ]; then . \"${INSTALL_ROOT}/env.sh\"; fi" "${USER_PROFILE_RC}"
 finalize_install
