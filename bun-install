@@ -63,5 +63,5 @@ export BUN_INSTALL_GLOBAL_DIR="\${CLIINST_USR_PROFILE:-\$HOME/.local}/.${PROGRAM
 export PATH="\$BUN_INSTALL_BIN:\$PATH"
 EOF
 append_text_idempotent "\n# bun" "${USER_PROFILE_RC}"
-append_text_idempotent ". \"${INSTALL_ROOT}/env.sh\"" "${USER_PROFILE_RC}"
+append_text_idempotent "if [ -f \"${INSTALL_ROOT}/env.sh\" ]; then . \"${INSTALL_ROOT}/env.sh\"; fi" "${USER_PROFILE_RC}"
 finalize_install
