@@ -2,7 +2,7 @@
 
 ## General
 
-The principles below are for all languages. They use camelCase for demonstration purposes; adapt casing to the language's style.
+The principles below are for all languages. Their examples use camelCase; adapt casing to the language's style.
 
 When a language's established idiom contradicts a principle below, follow the idiom even when its section doesn't name it (e.g. PowerShell's `-Force` switch parameter).
 
@@ -54,13 +54,14 @@ When a language's established idiom contradicts a principle below, follow the id
 
 ### Comments
 
-- Document every exported identifier with a doc comment stating its contract: what it is or does, and what a caller must know.
+- Document every exported identifier with a doc comment stating its contract: what it is or achieves, and what a caller must know.
 - Write inline comments explaining *why*, not *what*.
 - Cut hedging from comments, and articles from inline comments; keep IDs, numbers, links, and warnings whole.
 - Keep inline comments short: one to three lines; longer explanations belong in a doc file the comment points to, or an extracted function.
 - Keep comments up to date with the code: a stale comment is worse than no comment.
 - Keep comments about: non-obvious constraints, legal requirements, algorithmic tradeoffs, external system quirks, warnings of consequences, and TODOs with context and ownership.
 - Never write comment noise: redundant restatements, change journals, attributions, banner or position markers, closing-brace labels, and commented-out code.
+- Never walk through the implementation in a doc comment (its steps, branches, or calls) unless a caller depends on it, such as complexity, ordering, or concurrency guarantees; it changes with the body and goes stale.
 - Never delete or reword comments a tool reads (shebangs, encoding lines, license and SPDX headers, build and compiler directives, suppressions, doctests, generated-file headers).
 <!-- Project-specific / Comments -->
 
@@ -78,6 +79,7 @@ When a language's established idiom contradicts a principle below, follow the id
 
 - Give every concurrent task an owner that can wait for it or cancel it; never start one that nothing can stop.
 - Keep shared mutable state to a minimum; hold a lock as briefly as possible, and never across a suspension point.
+- Cap how many concurrent tasks run at once where their number depends on input; without a cap, a large input can exhaust memory, connections, or the service the tasks call.
 - Treat every suspension point as a place where shared state can change; re-check invariants after it.
 - Never block an event loop or async runtime with blocking I/O or long computation; hand it to an async API, a worker, or a blocking-task pool.
 <!-- Project-specific / Concurrency -->
@@ -99,7 +101,6 @@ The rules below assume Bash. In a POSIX `sh` script (`#!/bin/sh`), use `[ ]` ins
 
 ### Shell-Packages
 
-- Keep reusable functions in `lib/*.sh`, loaded with `source`.
 - Guard a sourced library against double-sourcing (`[[ -n "${MYLIB_SOURCED:-}" ]] && return; readonly MYLIB_SOURCED=1`).
 - Never `export` a variable a sourced library does not document as its interface; keep the rest local to the sourcing script.
 <!-- Project-specific / Shell-Packages -->
@@ -110,7 +111,7 @@ The rules below assume Bash. In a POSIX `sh` script (`#!/bin/sh`), use `[ ]` ins
 
 ### Shell-Functions
 
-- Wrap logic in functions and call them from one `main "$@"` at the bottom; nothing but definitions runs at the top level.
+- Wrap logic in functions and call them from one `main "$@"` at the bottom; run nothing but definitions at the top level.
 - Declare every function-local with `local` (`local -r` when it never changes); an undeclared variable leaks into the caller's scope.
 - Mark a value that must not change `readonly` right after it is set.
 - Keep a function to one job; parsing arguments, doing the work, and printing a report is three functions.

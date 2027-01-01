@@ -4,7 +4,7 @@
 
 Reuse before writing new code; go through these in order and stop at the first that applies:
 
-- Does it already exist in this codebase? Reuse the helper, util, or pattern that's already here; don't rewrite it.
+- Does it already exist in this codebase? Reuse the helper, util, or pattern.
 - Does a closely matching implementation that needs adaptation exist in this codebase? Report it and propose extending it before writing anything new.
 - Does the standard library already do this? Use it.
 - Does a native platform feature cover it? Use it.
@@ -25,7 +25,7 @@ When writing code, follow these rules:
 - Update the docs that describe changed behavior (README, API docs, examples) in the same change.
 - Treat public APIs, config keys, CLI flags, and persisted data formats as contracts; ask before breaking one, and call out the break.
 - Never silence a linter, type checker, compiler warning, or test to get a clean run; fix the cause, or add a narrowly scoped suppression with a *why* comment.
-- Never hand-edit generated files or lockfiles; change their source or use the tool that owns them, then regenerate.
+- Never edit generated files or lockfiles manually; change their source or use the tool that owns them, then regenerate.
 <!-- Project-specific / Writing -->
 - Create the top-level script with the executable bit set (git mode 100755); only `shared/` libraries may be non-executable.
 
@@ -34,13 +34,13 @@ When writing code, follow these rules:
 When writing code or verifying changes, follow these rules:
 
 - Keep authorization checks beside the operation they protect, or centralized in one enforced policy layer.
-- Perform input validation at trust boundaries. Boundaries are external APIs, databases, file systems, clocks, queues, UI events, network calls, subprocesses, generated code.
+- Validate input at trust boundaries. Boundaries are external APIs, databases, file systems, clocks, queues, UI events, network calls, subprocesses, generated code.
 - Grant least privilege: the narrowest permissions, token scopes, file modes, and network exposure that work.
 - Use the standard library or a well-maintained, established library for auth and crypto.
 - Prefer the standard library or a well-maintained, established library for parsing and serialization.
 - Prefer allowlists over denylists when validating input, permissions, and file types.
 - Never build queries, shell commands, markup, or code by concatenating untrusted input; use parameterized queries, argument lists, and context-aware escaping.
-- Never log secrets, tokens, and sensitive data in error messages and logs.
+- Never write secrets, tokens, or sensitive data to error messages or logs.
 - Never hardcode secrets or commit them to the repository; read them from the environment or a secret store.
 <!-- Project-specific / Security -->
 
@@ -59,7 +59,7 @@ When fixing issues, follow these rules:
 
 When restructuring code without changing its behavior, follow these rules:
 
-- Run the relevant tests before and after; behavior must not change.
+- Run the relevant tests before and after; their results must match.
 - For deduplication, only merge true duplication (copies that must always change together, owned by the same actor); merging accidental lookalikes is harder to undo than leaving them apart.
 - Run audit or cleanup work spanning more than one batch as a workstream: once the user consents to it, create `workstream.md` from [memory-template.md](memory-template.md), record the baseline before the first change, keep one intent per batch, verify after each batch, and keep `workstream.md` current.
 <!-- Project-specific / Refactoring -->
@@ -69,16 +69,16 @@ When restructuring code without changing its behavior, follow these rules:
 With a test harness, follow these rules when writing and running tests:
 
 - Write one concept per test; split a test whose name needs "and"; prefer behavior-focused names.
-- Write at least three deterministic expectations for each changed behavior, spread across tests as needed, and make sure at least one fails against the unchanged code.
+- Write at least one deterministic expectation for each distinct outcome of a changed behavior, spread across tests as needed, and make sure at least one fails against the unchanged code.
 - Cover boundaries and failure paths (empty, null, limits, invalid input, errors), not just the happy path.
 - Keep arrange, act, and assert visibly distinct through code structure, not comments.
-- Keep results deterministic: no sleeps or timing guesses; unit tests make no real network, filesystem, or clock call, and integration tests use only isolated, disposable resources (temp directories, local containers).
+- Keep results deterministic: no sleeps or timing guesses; unit tests make no real network, filesystem, or clock call, and integration tests use only isolated, disposable resources (temp folders, local containers).
 - Keep tests independent: each test sets up its own state and passes alone or in any order; never rely on another test's leftovers or on shared mutable state.
 - Keep unit tests fast enough to run after every change; slow work belongs in integration tests.
 - Assert on outcomes, not implementation.
 - Treat a flaky test as a bug to fix; never rerun it until it passes.
 - Treat a test that already failed before your change as a known failure only once the user confirms it.
-- Never weaken, skip, or delete failing tests: restore the test, fix the code, or report the conflict and stop.
+- Never weaken, skip, or delete failing tests: restore the test, fix the code, or report the conflict and stop. The only exception is a test of behavior the task intentionally changes or removes: update it to the new behavior or remove it with the old, and name it in the report.
 <!-- Project-specific / Testing -->
 
 ## Common Mistakes
@@ -90,14 +90,14 @@ Check your diff against these failure patterns; each must be fixed before comple
 - Context loss: a stale or partial read that contradicts existing code, restores deleted code, or drops error handling in a rewrite => re-read target files, callers, tests.
 - Scope creep: changed lines that trace to no request such as drive-by renames, reformatting, dependency bumps => revert them and report instead.
 - Duplicated implementation: a helper or sibling variant paralleling one that exists => search before writing, extend the original, merge only true duplication, never code owned by different actors.
-- Wrong-file gravity: logic added to whatever file was open, a god file growing, a new file at the repository root or current directory => place by role per [context.md's Layout](../.attunic/context.md#layout), falling back to [project-structure.md](project-structure.md).
+- Wrong-file gravity: logic added to whatever file was open, a god file growing, a new file at the repository root or working directory => place by role per [context.md's Layout](../.attunic/context.md#layout), falling back to [project-structure.md](project-structure.md).
 - Phantom success: "should work now" with nothing run; a stub, pass, placeholder, or demo value presented as done => run the check and quote the result, name what did not run, and state plainly what remains.
-- Test weakening: an assertion loosened; a test skipped, deleted, or rewritten to match the bug, a snapshot re-accepted unread => restore the test and fix the code, or report the conflict and stop.
-- Silent architecture drift: a new import cycle; or, when [context.md's Layer Dependencies](../.attunic/context.md#layer-dependencies) declares architecture layers, an import against the declared direction, a skipped architecture layer, or an ORM, framework, or HTTP type in a business rule, unless listed in its [Deliberate Exceptions](../.attunic/context.md#deliberate-exceptions) => break the cycle, check every changed file's imports against the table, keep framework types at the boundary.
+- Test weakening: an assertion loosened; a test skipped or deleted while the behavior it checks remains, or rewritten to match the bug; a snapshot re-accepted unread => restore the test and fix the code, or report the conflict and stop.
+- Silent architecture drift: a new import cycle; or, when [context.md's Layer Dependencies](../.attunic/context.md#layer-dependencies) declares architecture layers, an import from another architecture layer that the importing layer's `Depends on` column does not list, or an ORM, framework, or HTTP type in a business rule, unless listed in its [Deliberate Exceptions](../.attunic/context.md#deliberate-exceptions) => break the cycle, check every changed file's imports against the table, keep framework types at the boundary.
 - Missing validation: an input from a trust boundary accepted unchecked, including empty, null, or boundary values => validate at the boundary where the data enters.
 - Missing error handling: a failing path swallowed or ignored, such as an unchecked error or an empty catch => handle it, wrap it, or propagate it explicitly.
 - Silenced diagnostic: a lint, type-check, or compiler suppression or a disabled rule added to get a clean run => fix the cause, or scope the suppression narrowly with a *why* comment.
-- Edited generated file: a hand edit to generated output or a lockfile => revert it, change the source, and regenerate.
+- Edited generated file: a manual edit to a generated file or a lockfile => revert it, change the source, and regenerate.
 - Stale docs: docs, examples, or comments still describing the old behavior => update them in the same change.
 - Padded prose: filler or meaningless words in comments or docs, or a sentence restating the one before it => cut them.
 - Unannounced breaking change: a public API, config key, CLI flag, or persisted data format changed without the user's agreement => restore compatibility or ask, then call out the break.
@@ -128,7 +128,7 @@ Check your diff against these failure patterns; each must be fixed before comple
 ### Shell-Testing
 
 - Guard `main "$@"` behind `[[ "${BASH_SOURCE[0]}" == "${0}" ]]` so a test can load its functions without running it.
-- Assert on exit status and stdout/stderr, not on incidental formatting; use real temp directories, cleaned up in teardown.
+- Assert on exit status and stdout/stderr, not on incidental formatting; use real temp folders, cleaned up in teardown.
 - Add a test for every argument-parsing edge case and every past incident: a missing argument, an unwritable path, a missing dependency on `PATH`.
 <!-- Project-specific / Shell-Testing -->
 
@@ -147,7 +147,7 @@ Check your diff against these failure patterns; each must be fixed before comple
 
 ## Checklist
 
-Before considering any coding task complete, verify the following to ensure nothing is missed during implementation:
+Before considering any coding task complete, verify the following:
 
 - [ ] The task's requirements are fulfilled; acceptance criteria (if any) are verified against real behavior, not assumed from passing tests.
 - [ ] The project builds successfully, if it has a build step (see [context.md's Supporting Tools](../.attunic/context.md#supporting-tools)).
@@ -164,7 +164,7 @@ Before considering any coding task complete, verify the following to ensure noth
 - [ ] Project knowledge the user gave during the task that a later agent couldn't derive and would otherwise have to guess or ask about, exceptions included, is named in the report, for the user to record in the project memory (see [attunic-protocol.md's Write Rules](attunic-protocol.md#write-rules)).
 - [ ] [context.md](../.attunic/context.md) entries and [memory.md](../.attunic/memory.md) facts the task made stale, or found contradicted by the project, are named in the report, for the user to update or remove (see [attunic-protocol.md's Write Rules](attunic-protocol.md#write-rules)).
 - [ ] Open questions are recorded in [question.md](../.attunic/question.md) per [attunic-protocol.md's Write Rules](attunic-protocol.md#write-rules), each once the user explicitly confirms it (unconfirmed ones are named in the report).
-- [ ] Every applicable item above was verified by actually running the check; anything not run is explicitly reported, not claimed.
+- [ ] Every applicable item above was verified by running the check; anything not run is explicitly reported, not claimed.
 <!-- Project-specific / Checklist -->
 
 ## Project-specific

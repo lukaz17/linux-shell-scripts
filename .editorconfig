@@ -8,13 +8,34 @@ indent_style = tab
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+[{.agents/**,.attunic/**}]
+charset = utf-8
+end_of_line = lf
+
+[{.copier-answers.yml,.editorconfig,.gitattributes,.gitignore,AGENTS.md,CLAUDE.md,COPYING,COPYING.LESSER,LICENSE}]
+charset = utf-8
+end_of_line = lf
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.json]
+charset = utf-8
+
 [{Makefile,makefile,GNUmakefile,*.mk}]
 indent_style = tab
 
 [*.md]
 indent_style = space
 
+[*.toml]
+charset = utf-8
+
 [*.{yaml,yml}]
 indent_style = space
+
+[*.{bash,sh}]
+charset = utf-8
+end_of_line = lf
 
 # Project-specific

@@ -6,10 +6,10 @@ This file defines `.attunic/`, the project memory: markdown-only, no scripts, re
 
 | File | Holds | Created by |
 |------|-------|------------|
-| [context.md](../.attunic/context.md) | Abstract, Technical Specifications, Layout, Layer Dependencies with their Deliberate Exceptions, Supporting Tools of the project. | Generated with the project, then filled in by the user, by hand or with an agent's help on request |
-| [memory.md](../.attunic/memory.md) | Confirmed Facts: binding instructions unique to this project, kept current by editing them in place | Generated with the project, then filled in by the user, by hand or with an agent's help on request |
-| [question.md](../.attunic/question.md) | Open questions, each removed once answered | Generated with the project; changes during work |
-| `workstream.md` | Baseline, Batches, Found But Not Fixed, Deferred of the current audit or cleanup workstream | Created on demand when an audit or cleanup workstream starts; gitignored, not committed; may not exist yet |
+| [context.md](../.attunic/context.md) | Abstract, Technical Specifications, Layout, Layer Dependencies with their Deliberate Exceptions, Supporting Tools of the project. | Copied from the template, then filled in by the user, manually or with an agent's help on request |
+| [memory.md](../.attunic/memory.md) | Confirmed Facts: binding instructions unique to this project, kept current by editing them in place | Copied from the template, then filled in by the user, manually or with an agent's help on request |
+| [question.md](../.attunic/question.md) | Open questions, each removed once answered | Copied from the template; changes during work |
+| `workstream.md` | Baseline, Batches, Found But Not Fixed, Deferred of the current audit or cleanup workstream | Created on demand when an audit or cleanup workstream starts; gitignored; may not exist yet |
 | <!-- Project-specific / Files --> | | |
 
 ## Read Order
@@ -31,7 +31,7 @@ Treat a section with nothing below its marker as empty: it declares nothing and 
 - Add an entry at the end of the section it belongs to, below its marker and after the entries already there (e.g. a question below `<!-- Project-specific / Open Questions -->`), never at the end of the file.
 - When a task is finished, report each piece of project knowledge the user gave during it that a later agent couldn't derive and would otherwise have to guess or ask about, an exception (something that doesn't adhere to the rules but must be left as-is) included, with its reason, for the user to record in the project memory.
 - When a task is finished, report each [memory.md](../.attunic/memory.md) fact or [context.md](../.attunic/context.md) entry that the task made stale, or that you found contradicted by the project, for the user to update or remove.
-- Leave [context.md](../.attunic/context.md) and [memory.md](../.attunic/memory.md) to the user: they fill them in by hand or explicitly ask you to help; never draft or propose their content unprompted.
+- Leave [context.md](../.attunic/context.md) and [memory.md](../.attunic/memory.md) to the user: they fill them in manually or explicitly ask you to help; never draft or propose their content unprompted.
 - Treat `workstream.md` as transient memory of this workspace: once the user consents to proceed with a workstream, create it and keep it current without asking for each edit; an accurate work-in-progress list with an interrupted workstream is a good outcome, a finished workstream with a stale one is not.
 - Close a workstream by reporting the open rows of `workstream.md`'s `Found But Not Fixed` and `Deferred` tables, then delete `workstream.md` once the user agrees; the next workstream starts from a fresh skeleton.
 - Never invent project knowledge: an unknown the task depends on is recorded under [question.md](../.attunic/question.md)'s `Open Questions`, not filled with a plausible guess.

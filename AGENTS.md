@@ -1,6 +1,6 @@
 # AGENTS.md - Linux Shell Scripts
 
-This file is the entry point for AI coding assistants working on this repository. It holds the rules for every task in [Core Rules](#core-rules) and [Anti-Loopholes](#anti-loopholes), and indexes the detailed topic guides in the `.agents/` directory and the project memory in the `.attunic/` directory. Read each file in [Topics](#topics) when its `When to read` entry applies; you don't need to load all of them.
+This file is the entry point for AI agents working on this repository. It holds the rules for every task in [Core Rules](#core-rules) and [Anti-Loopholes](#anti-loopholes), and indexes the detailed topic guides in the `.agents/` folder and the project memory in the `.attunic/` folder. Read each file in [Topics](#topics) when its `When to read` entry applies.
 
 The files that come from this project's template are the files with `Project-specific` markers, plus `CLAUDE.md`, the license files at the repository root, and `.copier-answers.yml`, which have no marker and are template-owned in full.
 
@@ -9,12 +9,12 @@ A marker shows where its file can be customized. It ends the template-owned cont
 - In Markdown, it is an HTML comment on a line of its own: `<!-- Project-specific / <Section> -->`.
 - In a table that ends a section, it is a row of its own, with the comment in its first cell.
 - In a fenced layout tree that ends a section, it is an additional item of the tree, on a line of its own before its closing fence; ignore that item when reading the tree: it is not part of the tree's content.
-- In `.editorconfig` and `.gitignore`, it is the `# Project-specific` comment line; these files have no sections, so it ends the template-owned content of the whole file.
+- In `.editorconfig`, `.gitattributes`, and `.gitignore`, it is the `# Project-specific` comment line; these files have no sections, so it ends the template-owned content of the whole file.
 
 A file with markers holds two kinds of content:
 
 - Project-owned content: the content below a marker, where the project adds its customizations.
-  - It runs down to the end of the file or the next Markdown heading that has as many or fewer `#` than the marker's section heading or has a marker of its own; in `.editorconfig` and `.gitignore`, it runs to the end of the file.
+  - It runs down to the end of the file or the next Markdown heading that has as many or fewer `#` than the marker's section heading or has a marker of its own; in `.editorconfig`, `.gitattributes`, and `.gitignore`, it runs to the end of the file.
   - Give any heading you add there more `#` than the marker's section heading; a heading with as many or fewer `#` ends the project-owned content.
   - Add table rows below the table's marker row, in the same table.
   - Add tree items below the tree's marker line, in the same layout tree.
@@ -28,7 +28,7 @@ A file with markers holds two kinds of content:
 | [.agents/coding-conventions.md](.agents/coding-conventions.md) | Before writing or reviewing code or docs: formatting, naming, packages, types, functions, comments, errors, concurrency, plus per-language and per-framework conventions |
 | [.agents/development-guideline.md](.agents/development-guideline.md) | Before writing or reviewing code or docs: exploring, writing, security, fixing, refactoring and workstreams, testing, common mistakes, checklist, plus per-language and per-framework sections |
 | [.agents/memory-template.md](.agents/memory-template.md) | When an audit or cleanup workstream starts: skeleton for `workstream.md` |
-| [.agents/project-structure.md](.agents/project-structure.md) | When placing a file that [context.md's Layout](.attunic/context.md#layout) doesn't cover: standard project structures of languages and frameworks |
+| [.agents/project-structure.md](.agents/project-structure.md) | When placing a file that [context.md's Layout](.attunic/context.md#layout) doesn't cover: reference project structures of languages and frameworks |
 | [.agents/pull-request-guideline.md](.agents/pull-request-guideline.md) | Before opening or updating a pull request: guideline and checklist |
 | [.attunic/context.md](.attunic/context.md) | Every session, in [attunic-protocol.md's Read Order](.agents/attunic-protocol.md#read-order): abstract, technical specifications, layout, layer dependencies with their deliberate exceptions, supporting tools |
 | [.attunic/memory.md](.attunic/memory.md) | Every session, in [attunic-protocol.md's Read Order](.agents/attunic-protocol.md#read-order): confirmed facts, binding instructions unique to this project |
@@ -38,7 +38,7 @@ A file with markers holds two kinds of content:
 
 ## Core Rules
 
-Important rules when working with the project; follow them strictly unless the conflict rules below let another source override one:
+Rules for every task; follow them strictly unless the conflict rules below let another source override one:
 
 - Follow instructions: anything explicitly requested, plus the instructions in the files in [Topics](#topics), each when its `When to read` entry applies.
 - Resolve conflicts by priority, highest first; [question.md](.attunic/question.md) and `workstream.md` hold open questions and work state, not rules, and take no part in it:

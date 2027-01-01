@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+.agents/** eol=lf
+.attunic/** eol=lf
+.copier-answers.yml eol=lf
+.editorconfig eol=lf
+.gitattributes eol=lf
+.gitignore eol=lf
+AGENTS.md eol=lf
+CLAUDE.md eol=lf
+COPYING eol=lf
+COPYING.LESSER eol=lf
+LICENSE eol=lf
+
+*.bat eol=crlf
+*.cmd eol=crlf
+
+*.bash eol=lf
+*.sh eol=lf
+
+# Project-specific
